@@ -49,7 +49,7 @@
    - 首次按提示信任电脑 / 输入验证码；装好后 iPhone 上 设置 → 通用 → VPN 与设备管理 → 信任自己的 Apple ID。
 4. 打开「圣杯」就能用：**App 运行不需要电脑、不需要同一 Wi-Fi、不需要网页**。免费账号签名 7 天有效，过期连一次电脑用 Sideloadly 重签；付费账号或 TestFlight 可长期分发。
 
-把同一个 zip 发给有 Mac 的朋友代编译也行，他打开 `ShengBei.xcodeproj` 直接 Run 即可。**云编译与侧载流程在本环境没有实际跑过**（Windows 无 Xcode / 无 Apple 签名），第一次跑如果有编译报错，把 build log 发回来改。
+把同一个 zip 发给有 Mac 的朋友代编译也行，他打开 `ShengBei.xcodeproj` 直接 Run 即可。**云编译已实测通过**：2026-12-17 在 `jim5418854188-byte/shengbei` 的 Actions `macos-15` runner 上 `xcodebuild` 编译成功并产出 `ShengBei-unsigned.ipa`（约 1.5 MB，内含 `ShengBei.app` 可执行文件、`Info.plist` 与 `jiaobei.glb`），本地也已下载一份 `ShengBei-unsigned.ipa`。首次编译曾报 5 个 Swift 错误（`CupProjection.swift` 缺 `import SwiftUI`、`RootView.swift` 对只读环境值调用 `.environment`），已修复。**Windows 侧载安装仍需你本人完成**（无 Apple 签名 / 无数据线）。
 
 ### 单元测试
 
@@ -95,7 +95,7 @@
 3. iPhone 上：设置 → 通用 → VPN 与设备管理 → 信任自己的开发者账号 → 打开「圣杯」。
 4. 之后**不需要电脑、不需要同一 Wi-Fi、不需要网页**：打开 App 卡片自动从底部升起，甩动 AirPods 就能投掷。
 
-免费账号签名 7 天有效，过期连上 Xcode 再 Run 一次；付费开发者账号或 TestFlight 可长期分发。**没有 Mac 就走上一节「没有 Mac 时：免费云编译 + Windows 侧载」**，效果一样是装到手机上的原生 App。当前环境是 Windows，**本机无法直接编译出 IPA，也无法替你安装**；Swift 侧只做静态核对，没编译、没真机跑过。
+免费账号签名 7 天有效，过期连上 Xcode 再 Run 一次；付费开发者账号或 TestFlight 可长期分发。**没有 Mac 就走上一节「没有 Mac 时：免费云编译 + Windows 侧载」**，效果一样是装到手机上的原生 App。当前环境是 Windows，**本机无法本地编译，也无法替你安装**；但已通过 GitHub Actions 的 macOS runner 完成真实的 `xcodebuild` 编译（见上一节），**尚未在 iPhone 真机上运行过**。
 
 **iOS 公开 API 的硬边界**：第三方 App 不能复用或替换系统的 AirPods 连接弹窗，也没有「打开耳机盒」事件监听、不能后台常驻读耳机运动数据。能做到最接近的是：App 打开 / 回到前台时半屏卡片自动升起，且 App 运行时检测到支持运动数据的 AirPods 连上（`headphoneMotionManagerDidConnect` 或第一帧数据）再次升起——这条链路已接好（`HeadphoneMotionService.onConnect` → `RootView.presentPopup()`），设置里「AirPods 连上时自动弹出」可关。
 
