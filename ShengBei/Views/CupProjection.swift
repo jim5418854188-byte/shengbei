@@ -1,4 +1,5 @@
 import CoreGraphics
+import SwiftUI
 import simd
 
 /// 与 `Cup3DStageView` 里虚拟相机完全一致的投影，用来把杯底轮廓画成 2D 接触阴影。

@@ -57,7 +57,8 @@ struct RootView: View {
             .offset(y: popupPresented ? 0 : 1000)
             .opacity(popupPresented ? 1 : 0)
         }
-        .environment(\.accessibilityReduceMotion, systemReduceMotion || app.settings.reduceMotion)
+        // accessibilityReduceMotion 是只读环境值，不能通过 .environment 覆盖；
+        // App 内的「减少动效」开关在 presentPopup() 与各流程的延时里直接参与判断。
         .tint(PopupTheme.blue)
         .onAppear {
             mode = app.settings.preferredMode
