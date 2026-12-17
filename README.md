@@ -45,8 +45,11 @@
 1. 登录 GitHub → **新建 Public 仓库**（私有仓库的 macOS runner 按 10 倍扣免费分钟数，容易不够用；源码不含任何密钥）→ 把解压后的**全部文件**推上去，分支名 `main`。注意 `.github` 是隐藏目录，网页拖拽容易漏掉，建议用 GitHub Desktop 或 `git push`。推送到 `main` 会**自动触发**云编译，不必手动点 Run workflow。
 2. 仓库 → Actions → **Build iOS (unsigned IPA)** → Run workflow（`macos-15` runner）。几分钟后在 Artifacts 下载 `ShengBei-unsigned-ipa`（内含未签名 `ShengBei-unsigned.ipa`）和 `ShengBei-build-log`（编译失败时看日志）。
 3. Windows 装 **Sideloadly**（先装 Apple 官方 iTunes 版，不是微软商店版）或 AltStore + AltServer：
-   - 数据线连 iPhone → Sideloadly 里选中 IPA、填自己的 Apple ID（免费账号即可，建议用小号）→ Start。
-   - 首次按提示信任电脑 / 输入验证码；装好后 iPhone 上 设置 → 通用 → VPN 与设备管理 → 信任自己的 Apple ID。
+   - 数据线连 iPhone 并解锁 → Sideloadly 里点 IPA 图标选中 `ShengBei-unsigned.ipa`、Device 下拉选自己的 iPhone、填 Apple ID（免费账号即可，建议用小号）→ Start，按提示输密码 / 双重认证验证码（或到 appleid.apple.com 生成 App 专用密码填进密码框）。
+   - 首次连接 iPhone 会弹「信任此电脑」，点信任并输入锁屏密码。
+   - **iOS 16+ 先开启开发者模式**：设置 → 隐私与安全性 → 开发者模式 → 打开并重启（没有这一项可跳过）。
+   - 装好后 iPhone 上 设置 → 通用 → VPN 与设备管理 → 「开发者 App」下点自己的 Apple ID → 信任。
+   - 若报 `Apple Mobile Device Service` 相关错误，多半是装了微软商店版 iTunes，改装 Apple 官方安装包后重启 Sideloadly。
 4. 打开「圣杯」就能用：**App 运行不需要电脑、不需要同一 Wi-Fi、不需要网页**。免费账号签名 7 天有效，过期连一次电脑用 Sideloadly 重签；付费账号或 TestFlight 可长期分发。
 
 把同一个 zip 发给有 Mac 的朋友代编译也行，他打开 `ShengBei.xcodeproj` 直接 Run 即可。**云编译已实测通过**：2026-12-17 在 `jim5418854188-byte/shengbei` 的 Actions `macos-15` runner 上 `xcodebuild` 编译成功并产出 `ShengBei-unsigned.ipa`（约 1.5 MB，内含 `ShengBei.app` 可执行文件、`Info.plist` 与 `jiaobei.glb`），本地也已下载一份 `ShengBei-unsigned.ipa`。首次编译曾报 5 个 Swift 错误（`CupProjection.swift` 缺 `import SwiftUI`、`RootView.swift` 对只读环境值调用 `.environment`），已修复。**Windows 侧载安装仍需你本人完成**（无 Apple 签名 / 无数据线）。
